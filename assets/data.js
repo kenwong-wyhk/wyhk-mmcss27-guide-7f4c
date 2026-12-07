@@ -596,7 +596,7 @@
           {
             "tag": "SPOT THE FLAW",
             "tone": "crimson",
-            "text": "Organisers masked the header ID, yet **\"team 24384887\"** survived inside the opening sentence of the letter."
+            "text": "Notice the mismatched font on **`2024020`**: organisers painted over the line, yet **`team 24384887`** survives in the PDF text layer."
           },
           {
             "tag": "MMCSS RULE",
