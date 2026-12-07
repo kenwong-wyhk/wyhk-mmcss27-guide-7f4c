@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WYHK · MMCSS 2026/27 Holiday Winning-Papers Studio</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <header class="topbar" id="topBar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="btnBrandHome" aria-label="Return to Overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="6" fill="#102442" stroke="#1B365D" stroke-width="1.5" />
+            <path d="M6 22L10.5 10L16 19.5L21.5 10L26 22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="6" y="24.5" width="20" height="2.2" rx="1.1" fill="#B91C1C" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-school">WYHK</span>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-sub">MMCSS 2026/27</span>
+        </span>
+      </button>
+
+      <nav class="nav-scroll" aria-label="Study stations">
+        <div class="nav-pills" id="navTablist" role="tablist" aria-label="Primary views">
+          <button type="button" class="nav-pill" role="tab" id="tab-overview" data-view="overview" aria-selected="true" aria-controls="view-overview" tabindex="0">Overview</button>
+          <button type="button" class="nav-pill" role="tab" id="tab-warmup" data-view="warmup" aria-selected="false" aria-controls="view-studio" tabindex="-1">0. Warm-Up</button>
+          <button type="button" class="nav-pill" role="tab" id="tab-pair1" data-view="pair1" aria-selected="false" aria-controls="view-studio" tabindex="-1">1. 2024 Pet</button>
+          <button type="button" class="nav-pill" role="tab" id="tab-pair2" data-view="pair2" aria-selected="false" aria-controls="view-studio" tabindex="-1">2. 2025 Sports</button>
+          <button type="button" class="nav-pill" role="tab" id="tab-pair3" data-view="pair3" aria-selected="false" aria-controls="view-studio" tabindex="-1">3. 2026 Wildlife</button>
+          <button type="button" class="nav-pill" role="tab" id="tab-judge" data-view="judge" aria-selected="false" aria-controls="view-judge" tabindex="-1">Judge Quiz</button>
+          <button type="button" class="nav-pill" role="tab" id="tab-badge" data-view="badge" aria-selected="false" aria-controls="view-badge" tabindex="-1">Badge</button>
+        </div>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="progressPill" title="Combined completion across 12 core stops and 10 quiz cases">
+          <svg class="progress-ring" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+            <circle class="ring-track" cx="14" cy="14" r="11" fill="none" stroke-width="2.8" />
+            <circle class="ring-fill" id="progressRingFill" cx="14" cy="14" r="11" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="69.115" stroke-dashoffset="69.115" />
+          </svg>
+          <span class="progress-text" id="progressText">Core 0/12 · Quiz 0/10</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+
+        <button type="button" class="btn-pause" id="btnPause3D">
+          <span class="pause-icon" id="pauseIcon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor">
+              <rect x="3" y="2.5" width="3.5" height="11" rx="0.8" />
+              <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8" />
+            </svg>
+          </span>
+          <span id="pauseLabel">Pause 3D</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell" id="mainContent">
+    <!-- ==================== VIEW: OVERVIEW ==================== -->
+    <section class="view-panel" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="hero-card">
+        <div class="hero-accent-bar" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">Wah Yan College, Hong Kong · Holiday Self-Reading Pack</p>
+            <h1 class="hero-title" id="overviewHeading" tabindex="-1">Read Winning Papers Visually</h1>
+            <p class="hero-sub">12 Core Stops · ~45–60 min · Live Paper Viewer</p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-primary-light" id="btnHeroStart">
+                <span>Start Guided Reading</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn btn-outline-light" id="btnHeroQuiz">Judge Quiz</button>
+            </div>
+            <div class="hero-meta-row" aria-label="Pack details">
+              <span class="hero-meta-chip">6 IMMC Papers + CUHK Excerpts</span>
+              <span class="hero-meta-chip">Offline &amp; Browser Ready</span>
+              <span class="hero-meta-chip">Target: Before Thu, 7 Jan 2027</span>
+            </div>
+          </div>
+
+          <div class="hero-stage-wrap">
+            <div class="stage-canvas-box hero-canvas-box" id="heroStageBox">
+              <canvas id="heroStageCanvas" class="stage-canvas" aria-label="Interactive 3D five-step mathematical modelling cycle"></canvas>
+              <div class="stage-overlay-top">
+                <span class="stage-chip">5-Step Modelling Ring</span>
+                <span class="stage-hint">Drag to rotate · Click node</span>
+              </div>
+            </div>
+            <div class="cycle-strip" id="cycleStrip" aria-label="Five modelling cycle steps">
+              <button type="button" class="cycle-step is-active" data-step="0">1. Analyze</button>
+              <button type="button" class="cycle-step" data-step="1">2. Formulate</button>
+              <button type="button" class="cycle-step" data-step="2">3. Solve</button>
+              <button type="button" class="cycle-step" data-step="3">4. Interpret</button>
+              <button type="button" class="cycle-step" data-step="4">5. Evaluate</button>
+            </div>
+            <div class="cycle-readout" id="cycleReadout" aria-live="polite">
+              <span class="cycle-readout-text" id="cycleReadoutText"><strong>Analyze:</strong> Define the real-world objective, constraints, and decision criteria before writing equations.</span>
+              <button type="button" class="cycle-jump-btn" id="btnCycleJump">Inspect example →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Visual Comparison Widgets (2x2 Grid) -->
+      <section class="section-block" aria-labelledby="secBenchmarksTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Interactive Benchmarks</p>
+            <h2 class="section-title" id="secBenchmarksTitle">Key Numbers at a Glance</h2>
+          </div>
+          <p class="section-note">Compare official limits against real winning and cautioned submissions.</p>
+        </div>
+
+        <div class="widget-grid">
+          <!-- Widget 1: Page Limit Gauge -->
+          <article class="widget-card">
+            <div class="widget-head">
+              <div>
+                <h3 class="widget-title">Page Limit Gauge</h3>
+                <p class="widget-sub">Prelim. Reg. 6 · 21 pages max before References</p>
+              </div>
+              <div class="seg-group" role="group" aria-label="Table of contents option">
+                <button type="button" class="seg-btn is-active" id="btnTocNo" data-toc="no">No TOC</button>
+                <button type="button" class="seg-btn" id="btnTocYes" data-toc="yes">With TOC</button>
+              </div>
+            </div>
+
+            <div class="gauge-stack">
+              <div class="gauge-row">
+                <div class="gauge-label-line">
+                  <span class="gauge-name">Official Limit</span>
+                  <span class="gauge-val mono" id="tocLimitVal">1p + 20p = 21p MAX</span>
+                </div>
+                <div class="gauge-track gauge-track-28">
+                  <div class="gauge-seg seg-navy-dark" style="width: 3.57%" title="1-page Abstract">1p</div>
+                  <div class="gauge-seg seg-slate" id="tocSegBar" style="width: 0%; display: none;" title="1-page Table of Contents">TOC</div>
+                  <div class="gauge-seg seg-navy" id="bodySegBar" style="width: 71.43%" title="Main Body">≤ 20p Body</div>
+                  <div class="gauge-marker" style="left: 75%" aria-hidden="true">
+                    <span class="gauge-marker-lbl">21p</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gauge-row">
+                <div class="gauge-label-line">
+                  <span class="gauge-name">#2025017 <span class="badge-mini badge-caution">Overshoot</span></span>
+                  <span class="gauge-val mono text-crimson">26p (+5p over)</span>
+                </div>
+                <div class="gauge-track gauge-track-28">
+                  <div class="gauge-seg seg-navy-muted" style="width: 75%">21p within cap</div>
+                  <div class="gauge-seg seg-crimson" style="width: 17.86%">+5p</div>
+                  <div class="gauge-marker" style="left: 75%" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="widget-foot">
+              <span class="widget-caption" id="tocCaption">Optional TOC counts inside the 21-page limit. References and Appendices sit outside.</span>
+              <button type="button" class="link-inline" data-jump-station="pair2" data-jump-stop="kr4">View #2025017 →</button>
+            </div>
+          </article>
+
+          <!-- Widget 2: Slide Density Toggle -->
+          <article class="widget-card">
+            <div class="widget-head">
+              <div>
+                <h3 class="widget-title">Slide Density Comparison</h3>
+                <p class="widget-sub">Presentation readability · Oral defence benchmark</p>
+              </div>
+              <div class="seg-group" role="group" aria-label="Slide density preview">
+                <button type="button" class="seg-btn is-active" id="btnDensityClean" data-density="clean">Clean</button>
+                <button type="button" class="seg-btn" id="btnDensityDense" data-density="dense">Dense</button>
+              </div>
+            </div>
+
+            <div class="density-preview">
+              <div class="density-thumb-pair">
+                <button type="button" class="density-thumb is-active" id="thumbClean" data-density="clean" aria-label="Preview clean slide #2026033 Slide 12">
+                  <img src="pages/s3_2026_sl/p12.webp" alt="Miniature view of #2026033 Slide 12 with sparse visual layout" loading="lazy" />
+                  <span class="density-thumb-cap">#2026033 · Slide 12</span>
+                </button>
+                <button type="button" class="density-thumb" id="thumbDense" data-density="dense" aria-label="Preview dense slide #2025006 Slide 13">
+                  <img src="pages/nz2025_sl/p13.webp" alt="Miniature view of #2025006 Slide 13 containing heavy text" loading="lazy" />
+                  <span class="density-thumb-cap">#2025006 · Slide 13</span>
+                </button>
+              </div>
+              <div class="density-meter-box">
+                <div class="gauge-label-line">
+                  <span class="gauge-name" id="densityTitle">#2026033 · Clean Visual Layout</span>
+                  <span class="gauge-val mono" id="densityCount">307 chars / slide</span>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-seg seg-navy" id="densityBar" style="width: 4.66%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="widget-foot">
+              <span class="widget-caption" id="densityCaption">Concise callouts and charts let judges scan key findings in seconds.</span>
+              <button type="button" class="link-inline" id="btnDensityJump" data-jump-station="pair3" data-jump-stop="s3_6">Open slide →</button>
+            </div>
+          </article>
+
+          <!-- Widget 3: File-Size Meter -->
+          <article class="widget-card">
+            <div class="widget-head">
+              <div>
+                <h3 class="widget-title">PDF File-Size Meter</h3>
+                <p class="widget-sub">Prelim. Reg. 7 · Single PDF strictly under 10 MB</p>
+              </div>
+              <span class="badge-mini badge-navy mono">&lt; 10 MB CAP</span>
+            </div>
+
+            <div class="size-meter-list">
+              <div class="size-row">
+                <div class="gauge-label-line">
+                  <span class="gauge-name">Target Export</span>
+                  <span class="gauge-val mono">4.8 MB</span>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-seg seg-navy" style="width: 26.67%"></div>
+                  <div class="gauge-marker marker-soft" style="left: 33.33%" title="6 MB internal target">
+                    <span class="gauge-marker-lbl">6 MB</span>
+                  </div>
+                  <div class="gauge-marker marker-crimson" style="left: 55.56%" title="10 MB submission limit">
+                    <span class="gauge-marker-lbl">10 MB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="size-row">
+                <div class="gauge-label-line">
+                  <span class="gauge-name">#2026025 <span class="badge-mini badge-caution">p.3 PNG: 6.55 MiB</span></span>
+                  <span class="gauge-val mono text-crimson">13.7 MB</span>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-seg seg-crimson-dark" style="width: 36.39%" title="Single uncompressed PNG on page 3 (6.55 MiB)">6.55 MiB PNG</div>
+                  <div class="gauge-seg seg-crimson" style="width: 39.72%" title="Remaining pages"></div>
+                  <div class="gauge-marker marker-soft" style="left: 33.33%"></div>
+                  <div class="gauge-marker marker-crimson" style="left: 55.56%"></div>
+                </div>
+              </div>
+
+              <div class="size-row">
+                <div class="gauge-label-line">
+                  <span class="gauge-name">#2026033 <span class="badge-mini badge-caution">Over Limit</span></span>
+                  <span class="gauge-val mono text-crimson">16.4 MB</span>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-seg seg-crimson" style="width: 91.11%"></div>
+                  <div class="gauge-marker marker-soft" style="left: 33.33%"></div>
+                  <div class="gauge-marker marker-crimson" style="left: 55.56%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="widget-foot">
+              <span class="widget-caption">Aim for &lt; 6 MB internally. Export vector diagrams or compressed WebP/JPEG figures.</span>
+              <button type="button" class="link-inline" data-jump-station="pair3" data-jump-stop="w25_2">Inspect p. 3 →</button>
+            </div>
+          </article>
+
+          <!-- Widget 4: Interactive +/-20% Sensitivity Slider -->
+          <article class="widget-card">
+            <div class="widget-head">
+              <div>
+                <h3 class="widget-title">±20% Sensitivity Slider</h3>
+                <p class="widget-sub">One-at-a-time parameter perturbation &amp; 3D link</p>
+              </div>
+              <button type="button" class="pill-reset-tiny mono" id="btnSensReset" title="Reset parameter shift to 0%">Δ = <span id="sensValBadge">0%</span></button>
+            </div>
+
+            <div class="sens-control-row">
+              <label class="sr-only" for="overviewSensSlider">Parameter perturbation percentage from minus 20 to plus 20</label>
+              <span class="mono sens-bound">−20%</span>
+              <input type="range" id="overviewSensSlider" class="wy-range" min="-20" max="20" step="1" value="0" />
+              <span class="mono sens-bound">+20%</span>
+            </div>
+
+            <div class="tornado-list" id="tornadoList" aria-live="polite">
+              <div class="tornado-row">
+                <div class="tornado-meta">
+                  <span>Habitat Threat Weight (w₁)</span>
+                  <span class="mono tornado-num" id="tornadoNum0">0.0%</span>
+                </div>
+                <div class="tornado-track">
+                  <span class="tornado-zero" aria-hidden="true"></span>
+                  <div class="tornado-bar seg-crimson" id="tornadoBar0" style="left: 50%; width: 0%;"></div>
+                </div>
+              </div>
+              <div class="tornado-row">
+                <div class="tornado-meta">
+                  <span>Patrol Cost per km (cₚ)</span>
+                  <span class="mono tornado-num" id="tornadoNum1">0.0%</span>
+                </div>
+                <div class="tornado-track">
+                  <span class="tornado-zero" aria-hidden="true"></span>
+                  <div class="tornado-bar seg-navy" id="tornadoBar1" style="left: 50%; width: 0%;"></div>
+                </div>
+              </div>
+              <div class="tornado-row">
+                <div class="tornado-meta">
+                  <span>UAV Battery Range (dᵤ)</span>
+                  <span class="mono tornado-num" id="tornadoNum2">0.0%</span>
+                </div>
+                <div class="tornado-track">
+                  <span class="tornado-zero" aria-hidden="true"></span>
+                  <div class="tornado-bar seg-slate" id="tornadoBar2" style="left: 50%; width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="widget-foot">
+              <span class="widget-caption" id="sensStatusText">Baseline equilibrium. Drag slider to observe Tornado response and 3D stage heights.</span>
+              <button type="button" class="link-inline" data-jump-station="pair3" data-jump-stop="s3_4">3D Threat Grid →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6 Visual Practice Micro-Cards -->
+      <section class="section-block" aria-labelledby="secPracticesTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Winning Patterns</p>
+            <h2 class="section-title" id="secPracticesTitle">Six Practices to Emulate</h2>
+          </div>
+          <p class="section-note">Select any card to jump directly to the annotated paper stop.</p>
+        </div>
+        <div class="practice-grid" id="practiceGrid"></div>
+      </section>
+
+      <!-- 9 Rule Micro-Cards -->
+      <section class="section-block" aria-labelledby="secRulesTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Official Regulations</p>
+            <h2 class="section-title" id="secRulesTitle">Nine Competition Rules</h2>
+          </div>
+          <p class="section-note">Select a rule card to compare IMMC norms with official MMCSS requirements.</p>
+        </div>
+        <div class="rule-grid" id="ruleGrid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW: SPLIT-SCREEN PAPER STUDIO ==================== -->
+    <section class="view-panel" id="view-studio" role="tabpanel" aria-labelledby="tab-warmup" hidden>
+      <div class="studio-banner" id="studioBanner">
+        <div class="studio-banner-main">
+          <div class="studio-banner-top">
+            <span class="badge-mini badge-navy mono" id="studioStepBadge">STATION 0</span>
+            <span class="studio-time mono" id="studioTimeHint">~10 min</span>
+          </div>
+          <h1 class="studio-heading" id="studioHeading" tabindex="-1">Station Title</h1>
+          <p class="studio-sub" id="studioSub">Station subtitle</p>
+        </div>
+        <div class="studio-verdict" id="studioVerdictBox">
+          <span class="verdict-kicker">Takeaway</span>
+          <p class="verdict-text" id="studioVerdictText"></p>
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <!-- Left Rail -->
+        <aside class="studio-rail" aria-label="Paper navigation and guided stops">
+          <div class="mini-stage-card">
+            <div class="stage-canvas-box mini-canvas-box" id="miniStageBox">
+              <canvas id="miniStageCanvas" class="stage-canvas" aria-label="Interactive 3D model for this study station"></canvas>
+              <div class="stage-overlay-top">
+                <span class="stage-chip" id="miniStageTag">3D Concept Model</span>
+                <span class="stage-hint">Drag to rotate</span>
+              </div>
+            </div>
+            <div class="mini-stage-footer">
+              <p class="mini-stage-caption" id="miniStageCaption"></p>
+              <!-- pair1 radar preset pills -->
+              <div class="mini-control-bar" id="radarControls" hidden>
+                <span class="mini-ctrl-lbl">Species overlay:</span>
+                <div class="seg-group" role="group" aria-label="Pet species radar presets">
+                  <button type="button" class="seg-btn is-active" data-radar="0">Dog</button>
+                  <button type="button" class="seg-btn" data-radar="1">Cat</button>
+                  <button type="button" class="seg-btn" data-radar="2">Parrot</button>
+                </div>
+              </div>
+              <!-- pair3 sensitivity mini slider -->
+              <div class="mini-control-bar" id="miniSensControls" hidden>
+                <label class="mini-ctrl-lbl" for="miniSensSlider">Threat shift:</label>
+                <input type="range" id="miniSensSlider" class="wy-range wy-range-sm" min="-20" max="20" step="1" value="0" />
+                <span class="mono mini-sens-val" id="miniSensVal">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail-card">
+            <div class="paper-switch-head">
+              <div class="paper-tabs" id="paperTabs" role="tablist" aria-label="Station papers"></div>
+              <a class="prompt-link" id="promptPdfLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Prompt PDF ↗</a>
+            </div>
+
+            <div class="paper-meta-strip" id="paperMetaStrip"></div>
+
+            <div class="stops-header">
+              <div class="seg-group" role="group" aria-label="Filter reading stops">
+                <button type="button" class="seg-btn is-active" id="btnFilterCore" data-filter="core">12 Core Only</button>
+                <button type="button" class="seg-btn" id="btnFilterAll" data-filter="all">All Stops</button>
+              </div>
+              <span class="stops-count mono" id="stopsCountLabel">0/0 read</span>
+            </div>
+
+            <div class="stop-list" id="stopList" role="list"></div>
+
+            <div class="rail-utils">
+              <button type="button" class="btn-util" id="btnOpenTerms">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M2.5 3.5h8a2 2 0 0 1 2 2v7.5h-8a2 2 0 0 0-2 2V3.5z" />
+                  <path d="M12.5 13h1V5.5a2 2 0 0 0-2-2" />
+                </svg>
+                <span>Key Terms</span>
+              </button>
+              <button type="button" class="btn-util" id="btnOpenPrompt">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="2" y="2.5" width="12" height="9" rx="1.8" />
+                  <path d="M5 13.5h6M8 11.5v2M5 6.5l1.5 1.5L5 9.5M8 9.5h3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>AI Prompt</span>
+              </button>
+              <button type="button" class="btn-util btn-util-icon" id="btnResetStops" title="Reset checked reading stops" aria-label="Reset checked reading stops">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M3 8a5 5 0 1 0 1.4-3.5L2.5 6.3" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M2.5 2.8v3.5H6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Stage: Direct In-Page Paper Reader -->
+        <div class="studio-stage">
+          <div class="reader-toolbar" aria-label="Paper reader controls">
+            <div class="toolbar-cluster toolbar-left">
+              <span class="badge-mini badge-navy" id="readerPaperBadge">Paper</span>
+              <div class="seg-group" id="deckToggleGroup" role="group" aria-label="Document deck" hidden>
+                <button type="button" class="seg-btn is-active" id="btnDeckBody" data-deck="body">Body</button>
+                <button type="button" class="seg-btn" id="btnDeckSlides" data-deck="slides">Slides</button>
+              </div>
+            </div>
+
+            <div class="toolbar-cluster toolbar-pages">
+              <button type="button" class="tool-btn" id="btnPrevPage" aria-label="Previous rendered page">← Prev</button>
+              <div class="page-pills-scroll" id="pagePills" role="group" aria-label="Rendered pages"></div>
+              <button type="button" class="tool-btn" id="btnNextPage" aria-label="Next rendered page">Next →</button>
+            </div>
+
+            <div class="toolbar-cluster toolbar-right">
+              <div class="seg-group" role="group" aria-label="Page zoom">
+                <button type="button" class="seg-btn is-active" data-zoom="fit">Fit</button>
+                <button type="button" class="seg-btn" data-zoom="135">135%</button>
+                <button type="button" class="seg-btn" data-zoom="175">175%</button>
+              </div>
+              <button type="button" class="tool-btn" id="btnTogglePins">Pins: On</button>
+              <a class="tool-btn tool-btn-pdf" id="btnFullPdf" href="#" target="_blank" rel="noopener noreferrer">Full PDF ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-strip" id="activeStopStrip" aria-live="polite">
+            <div class="stop-strip-info">
+              <div class="stop-strip-badges" id="stopStripBadges"></div>
+              <p class="stop-strip-summary" id="stopStripSummary"></p>
+            </div>
+            <div class="stop-strip-actions">
+              <button type="button" class="btn btn-sm btn-mark" id="btnMarkRead">Mark Read ✓</button>
+              <button type="button" class="btn btn-sm btn-navy" id="btnNextCore">Next Core Stop →</button>
+            </div>
+          </div>
+
+          <div class="page-viewport" id="pageViewport">
+            <div class="page-stage-inner">
+              <div class="page-frame" id="pageFrame" data-zoom="fit">
+                <img id="pageImg" class="page-img" src="" alt="Paper page sheet" loading="eager" />
+                <div class="page-fallback" id="pageFallback" hidden>
+                  <p class="fallback-title">Rendered sheet unavailable</p>
+                  <p class="fallback-sub" id="pageFallbackSub">Open the companion Full PDF link in the toolbar to view this page directly.</p>
+                </div>
+                <div class="pin-layer" id="pinLayer" aria-label="Page annotations"></div>
+                <div class="pin-popover" id="pinPopover" hidden>
+                  <div class="pin-popover-head">
+                    <span class="pin-popover-num" id="popoverNum">1</span>
+                    <strong class="pin-popover-label" id="popoverLabel"></strong>
+                    <button type="button" class="pin-popover-close" id="btnClosePopover" aria-label="Close callout">×</button>
+                  </div>
+                  <p class="pin-popover-tip" id="popoverTip"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reader-footer">
+            <span class="reader-note" id="readerFooterNote">Some PDF headers show "of 79" from the compiled booklet metadata; use the toolbar page pills or Full PDF ↗ to navigate reliably.</span>
+            <span class="reader-keys mono" aria-hidden="true">← / → step pages · Esc close pin</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: JUDGE QUIZ ==================== -->
+    <section class="view-panel" id="view-judge" role="tabpanel" aria-labelledby="tab-judge" hidden>
+      <div class="quiz-shell">
+        <div class="compact-hero">
+          <div class="compact-hero-copy">
+            <p class="hero-eyebrow">Official Rubric Check · 10 Cases</p>
+            <h1 class="compact-hero-title" id="judgeHeading" tabindex="-1">Judge Quiz</h1>
+            <p class="compact-hero-sub">Review each visual excerpt and select the judgement that matches official MMCSS regulations.</p>
+          </div>
+          <div class="compact-hero-side">
+            <div class="accent-canvas-box" id="judgeStageBox" aria-hidden="true">
+              <canvas id="judgeStageCanvas" class="stage-canvas"></canvas>
+            </div>
+            <div class="quiz-score-box">
+              <span class="quiz-score-lbl">Score</span>
+              <span class="quiz-score-num mono" id="quizScoreSummary">0 / 10</span>
+              <span class="quiz-score-sub" id="quizAnsweredSummary">0 answered</span>
+              <button type="button" class="btn btn-sm btn-outline-light" id="btnRetryQuiz">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-progress-card">
+          <div class="quiz-bar-track" aria-hidden="true">
+            <div class="quiz-bar-fill" id="quizProgressFill" style="width: 0%"></div>
+          </div>
+          <div class="quiz-dots" id="quizDots" role="group" aria-label="Quiz cases 1 to 10"></div>
+        </div>
+
+        <article class="quiz-card" id="quizCard">
+          <div class="quiz-card-meta">
+            <span class="badge-mini badge-navy mono" id="quizCaseTag">Case 1 of 10</span>
+            <span class="quiz-src-chip" id="quizSourceTag"></span>
+          </div>
+
+          <div class="quiz-img-frame">
+            <img id="quizCaseImg" class="quiz-case-img" src="" alt="Visual evidence for judge quiz case" loading="eager" />
+            <div class="quiz-img-fallback" id="quizImgFallback" hidden>
+              <span>Visual card unavailable offline — refer to the source citation above.</span>
+            </div>
+          </div>
+
+          <h2 class="quiz-stem" id="quizStem" tabindex="-1"></h2>
+
+          <div class="quiz-options" id="quizOptions" role="group" aria-label="Answer choices"></div>
+
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite" hidden>
+            <strong class="quiz-feedback-tag" id="quizFeedbackTag"></strong>
+            <span id="quizFeedbackBody"></span>
+          </div>
+
+          <div class="quiz-card-footer">
+            <button type="button" class="btn btn-ghost" id="btnQuizPrev">← Previous</button>
+            <span class="quiz-foot-hint mono" id="quizFootHint">Select A, B, or C</span>
+            <div class="quiz-foot-right">
+              <button type="button" class="btn btn-navy" id="btnQuizNext">Next Case →</button>
+              <button type="button" class="btn btn-crimson" id="btnQuizToBadge" hidden>Go to Badge →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BADGE ==================== -->
+    <section class="view-panel" id="view-badge" role="tabpanel" aria-labelledby="tab-badge" hidden>
+      <div class="badge-shell">
+        <div class="compact-hero">
+          <div class="compact-hero-copy">
+            <p class="hero-eyebrow">High-DPI Completion Record · Unsigned Checksum</p>
+            <h1 class="compact-hero-title" id="badgeHeading" tabindex="-1">Completion Badge</h1>
+            <p class="compact-hero-sub">Unlock the team roster with the CUHK E-book passcode, pick your optional role preference, and download your PNG badge.</p>
+          </div>
+          <div class="compact-hero-side">
+            <div class="accent-canvas-box" id="badgeStageBox" aria-hidden="true">
+              <canvas id="badgeStageCanvas" class="stage-canvas"></canvas>
+            </div>
+            <div class="quiz-score-box">
+              <span class="quiz-score-lbl">Combined</span>
+              <span class="quiz-score-num mono" id="badgeReadyPct">0%</span>
+              <span class="quiz-score-sub" id="badgeReadySub">0/12 core · 0/10 quiz</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-grid">
+          <div class="badge-controls">
+            <div class="panel-card">
+              <h2 class="panel-title"><span class="step-num mono">1</span> Unlock Roster &amp; Select Name</h2>
+              <form class="passcode-form" id="passcodeForm" autocomplete="off">
+                <label class="field-label" for="passcodeInput">Team Passcode</label>
+                <p class="field-hint">Enter team passcode — same password as the CUHK E-book</p>
+                <div class="passcode-row">
+                  <div class="input-eye-wrap">
+                    <input type="password" id="passcodeInput" class="wy-input" autocomplete="off" spellcheck="false" placeholder="Enter passcode" />
+                    <button type="button" class="btn-eye" id="btnTogglePassVis" aria-label="Show passcode">Show</button>
+                  </div>
+                  <button type="submit" class="btn btn-navy" id="btnUnlockRoster">Unlock Full Names</button>
+                </div>
+                <p class="status-line" id="passcodeStatus" aria-live="polite"></p>
+              </form>
+
+              <div class="divider-line"></div>
+
+              <div class="field-block">
+                <label class="field-label" for="studentSelect">Team Member</label>
+                <select id="studentSelect" class="wy-select">
+                  <option value="">— Select your name / class no. —</option>
+                </select>
+              </div>
+
+              <div class="field-block" id="customMemberWrap" hidden>
+                <label class="field-label" for="customMemberInput">Class No. &amp; Name (optional for 4th Senior Member)</label>
+                <input type="text" id="customMemberInput" class="wy-input" maxlength="48" placeholder="Enter class no. and full name" />
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h2 class="panel-title"><span class="step-num mono">2</span> Optional Candidate Role</h2>
+              <p class="field-hint">Non-binding preference for our first team session on Thu, 7 Jan 2027.</p>
+              <div class="seat-grid" id="seatGrid" role="radiogroup" aria-label="Optional candidate role"></div>
+            </div>
+          </div>
+
+          <div class="badge-preview-col">
+            <div class="panel-card preview-card">
+              <div class="preview-head">
+                <h2 class="panel-title"><span class="step-num mono">3</span> Live Badge Preview (2.5× PNG)</h2>
+                <span class="mono preview-dims">2050 × 1075 px</span>
+              </div>
+              <div class="canvas-frame">
+                <canvas id="badgeCanvas" class="badge-canvas" width="2050" height="1075" aria-label="Completion badge live preview"></canvas>
+              </div>
+              <div class="download-row">
+                <button type="button" class="btn btn-crimson btn-lg" id="btnDownloadBadge" disabled>Download Badge PNG</button>
+                <p class="badge-msg" id="badgeMsg" aria-live="polite">Select your name or class number in Step 1 to enable download.</p>
+              </div>
+            </div>
+
+            <div class="upload-card">
+              <div class="upload-head">
+                <span class="badge-mini badge-navy">Upload Instructions</span>
+                <span class="upload-deadline mono">Due before Thu, 7 Jan 2027</span>
+              </div>
+              <div class="upload-steps">
+                <div class="upload-step">
+                  <span class="upload-step-num mono">1</span>
+                  <div>
+                    <strong class="upload-step-title mono">Downloads/*.png</strong>
+                    <p class="upload-step-desc">Find the exported badge PNG file in your device Downloads folder.</p>
+                  </div>
+                </div>
+                <span class="upload-arrow" aria-hidden="true">→</span>
+                <div class="upload-step">
+                  <span class="upload-step-num mono">2</span>
+                  <div>
+                    <strong class="upload-step-title">Go one folder UP</strong>
+                    <p class="upload-step-desc">Move up out of <code class="mono-chip">00_Student_Resources</code> to the shared team root.</p>
+                  </div>
+                </div>
+                <span class="upload-arrow" aria-hidden="true">→</span>
+                <div class="upload-step">
+                  <span class="upload-step-num mono">3</span>
+                  <div>
+                    <strong class="upload-step-title mono" id="targetFolderLbl">Team_J1 / J2 / S1_Folder</strong>
+                    <p class="upload-step-desc">Upload the PNG directly into your assigned squad folder.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Wah Yan College, Hong Kong · Mathematics Modelling Team · MMCSS 2026/27</span>
+      <span>Offline-compatible single-folder pack · Private internal teaching use only</span>
+    </div>
+  </footer>
+
+  <!-- ==================== NATIVE TOP-LAYER DIALOGS ==================== -->
+
+  <!-- (a) Rule Detail Dialog -->
+  <dialog class="wy-dialog" id="ruleDialog" closedby="any" aria-labelledby="ruleDialogTitle">
+    <div class="dialog-head">
+      <div class="dialog-head-copy">
+        <span class="badge-mini badge-navy mono" id="ruleDialogReg"></span>
+        <h2 class="dialog-title" id="ruleDialogTitle"></h2>
+      </div>
+      <button type="button" class="dialog-close" id="btnCloseRuleDialog" value="cancel" aria-label="Close rule details">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead" id="ruleDialogShort"></p>
+      <div class="rule-compare-grid">
+        <div class="rule-box">
+          <span class="rule-box-kicker">IMMC International Practice</span>
+          <p id="ruleDialogImmc"></p>
+        </div>
+        <div class="rule-box rule-box-official">
+          <span class="rule-box-kicker">MMCSS Official Standard</span>
+          <p id="ruleDialogMmcss"></p>
+        </div>
+      </div>
+      <div class="rule-example-box" id="ruleDialogExampleWrap">
+        <span class="rule-box-kicker">Example in This Pack</span>
+        <p id="ruleDialogExample"></p>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-ghost" id="btnRuleCancel">Close</button>
+      <button type="button" class="btn btn-navy" id="btnRuleJump">Open Example Stop →</button>
+    </div>
+  </dialog>
+
+  <!-- (b) Key Terms Glossary Dialog -->
+  <dialog class="wy-dialog wy-dialog-drawer" id="termsDialog" closedby="any" aria-labelledby="termsDialogTitle">
+    <div class="dialog-head">
+      <div class="dialog-head-copy">
+        <span class="badge-mini badge-navy">Glossary · Thu 1–6 Mapping</span>
+        <h2 class="dialog-title" id="termsDialogTitle">Key Terms</h2>
+      </div>
+      <button type="button" class="dialog-close" id="btnCloseTermsDialog" aria-label="Close glossary">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead" id="termsDialogSub"></p>
+      <div class="terms-list" id="termsList"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-navy" id="btnTermsDone">Close</button>
+    </div>
+  </dialog>
+
+  <!-- (c) AI Study Prompt Dialog -->
+  <dialog class="wy-dialog wy-dialog-drawer" id="promptDialog" closedby="any" aria-labelledby="promptDialogTitle">
+    <div class="dialog-head">
+      <div class="dialog-head-copy">
+        <span class="badge-mini badge-navy">Self-Study Template</span>
+        <h2 class="dialog-title" id="promptDialogTitle">AI Study Prompt</h2>
+      </div>
+      <button type="button" class="dialog-close" id="btnClosePromptDialog" aria-label="Close AI study prompt">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead" id="promptDialogSub">Copy this structured prompt to ask an AI assistant for line-by-line conceptual explanations. Remember to record any tool assistance during competition.</p>
+      <pre class="prompt-pre" id="promptPre"></pre>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-ghost" id="btnPromptClose">Close</button>
+      <button type="button" class="btn btn-navy" id="btnCopyPrompt" data-orig="Copy Prompt">Copy Prompt</button>
+    </div>
+  </dialog>
+
+  <!-- (d) Destructive Reset / Retry Confirmation Dialog -->
+  <dialog class="wy-dialog wy-dialog-sm" id="confirmDialog" closedby="any" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <div class="dialog-head-copy">
+        <span class="badge-mini badge-caution">Confirmation</span>
+        <h2 class="dialog-title" id="confirmDialogTitle">Confirm Action</h2>
+      </div>
+      <button type="button" class="dialog-close" id="btnCloseConfirmDialog" aria-label="Cancel action">×</button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead" id="confirmDialogMessage"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-ghost" id="btnConfirmCancel">Cancel</button>
+      <button type="button" class="btn btn-crimson" id="btnConfirmOk">Confirm</button>
+    </div>
+  </dialog>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="assets/stage3d.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
