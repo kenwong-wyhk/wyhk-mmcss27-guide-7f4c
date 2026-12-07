@@ -1,6 +1,7 @@
-/* WYHK MMCSS 2026/27 Winning-Paper Flashcards (v5) — Interaction Logic
+/* WYHK MMCSS 2026/27 Winning-Paper Flashcards (v6) — Interaction Logic
  * Classic global script (works offline on file:// and online on https://).
- * 7 horizontal logo folders -> fly-out horizontal row of 8 cards -> full-screen click-to-flip card.
+ * 7 horizontal logo folders -> fly-out horizontal row of bite-sized micro-cards + stage jump pills ->
+ * full-screen button-free click-to-flip card (summary cover or tight crop / 1-2 tailored insight blocks).
  */
 (function () {
   'use strict';
@@ -8,11 +9,13 @@
   var D = window.WYHK_DATA;
   if (!D || !D.FOLDERS) return;
 
-  var STORAGE_KEY = 'wyhk_mmcss27_holiday_v5';
+  var STORAGE_KEY = 'wyhk_mmcss27_holiday_v6';
 
   var state = {
     activeFolderId: null,
     activeCardIdx: 0,
+    activeStage: null,
+    stageLockUntil: 0,
     isFlipped: false,
     isAnimating: false,
     flipped: {} // { [cardId]: true }
@@ -25,7 +28,6 @@
 
   /* ==================== CUSTOM TOPIC SVG LOGOS (WAH YAN PALETTE) ==================== */
   var LOGOS = {
-    // CUHK Judging Criteria: clean open book + compass needle crest
     guide:
       '<svg viewBox="0 0 64 64" width="58" height="58" fill="none" aria-hidden="true">'
       + '<path d="M10 19C10 16.8 11.8 15 14 15H26C29.3 15 32 17.7 32 21V49C30 46.8 27.2 45.5 24 45.5H14C11.8 45.5 10 43.7 10 41.5V19Z" fill="#E6ECF4" stroke="#1B365D" stroke-width="2.6" stroke-linejoin="round"/>'
@@ -35,7 +37,6 @@
       + '<path d="M39.5 38L42.5 41L48.5 34.5" stroke="#B91C1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
       + '</svg>',
 
-    // 2024 Picking the Perfect Pet: clean minimalist cat icon
     cat:
       '<svg viewBox="0 0 64 64" width="58" height="58" fill="none" aria-hidden="true">'
       + '<path d="M16 28L13 12L26 20.5C28 19.9 30 19.6 32 19.6C34 19.6 36 19.9 38 20.5L51 12L48 28C50.4 31.2 51.6 35 51.6 39C51.6 48.2 42.8 53.5 32 53.5C21.2 53.5 12.4 48.2 12.4 39C12.4 35 13.6 31.2 16 28Z" fill="#1B365D"/>'
@@ -48,7 +49,6 @@
       + '<path d="M8 37.5H17M8 42.5H17M47 37.5H56M47 42.5H56" stroke="#1B365D" stroke-width="2.1" stroke-linecap="round"/>'
       + '</svg>',
 
-    // 2025 Global Sports League: clean championship trophy & global ball emblem
     sports:
       '<svg viewBox="0 0 64 64" width="58" height="58" fill="none" aria-hidden="true">'
       + '<path d="M20 14H44V26C44 33.2 38.6 39 32 39C25.4 39 20 33.2 20 26V14Z" fill="#1B365D"/>'
@@ -61,7 +61,6 @@
       + '<rect x="20" y="12.5" width="24" height="3.4" rx="1.7" fill="#B91C1C"/>'
       + '</svg>',
 
-    // 2026 Protecting Wildlife at Scale: clean rhinoceros profile silhouette
     wildlife:
       '<svg viewBox="0 0 64 64" width="58" height="58" fill="none" aria-hidden="true">'
       + '<path d="M12 31C12 24 18.5 20 28 20H37C41 20 44.2 22.3 46.2 25.2L51.5 24L54 17.5C55.6 20.4 56 23.8 55 26.8L57.5 24.8C58.1 27.6 56.8 31.8 53.5 34.4L47.5 36.2L45.5 35.5V47.5H39.8V39.5H26.2V47.5H20.5V40C17.2 39.2 14.4 37.6 12.8 35.2L10 38.2V34.5L12 31Z" fill="#1B365D"/>'
@@ -85,6 +84,7 @@
   function fmtInline(s) {
     return escHtml(s)
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
       .replace(/`([^`]+)`/g, '<code>$1</code>');
   }
 
@@ -110,7 +110,7 @@
 
   function isFolderDone(folderId) {
     var f = folderMap[folderId];
-    if (!f) return false;
+    if (!f || !f.cards.length) return false;
     for (var i = 0; i < f.cards.length; i++) {
       if (!state.flipped[f.cards[i].id]) return false;
     }
@@ -122,11 +122,12 @@
   }
 
   /* ==================== HORIZONTAL SCROLL (WHEEL + DRAG + ARROWS) ==================== */
-  function enableHorizontalBrowse(scroller, leftBtn, rightBtn) {
+  function enableHorizontalBrowse(scroller, leftBtn, rightBtn, onScrollCb) {
     var isDown = false;
     var startX = 0;
     var startScroll = 0;
     var moved = false;
+    var rafPending = false;
 
     function syncArrows() {
       var maxScroll = scroller.scrollWidth - scroller.clientWidth;
@@ -139,7 +140,6 @@
       rightBtn.hidden = scroller.scrollLeft >= maxScroll - 8;
     }
 
-    // Translate vertical mouse wheel cleanly into left-right scroll
     scroller.addEventListener('wheel', function (e) {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
@@ -147,7 +147,6 @@
       }
     }, { passive: false });
 
-    // Click-and-drag browsing with 6px click-protection threshold
     scroller.addEventListener('mousedown', function (e) {
       if (e.button !== 0) return;
       isDown = true;
@@ -184,16 +183,25 @@
     }, true);
 
     leftBtn.addEventListener('click', function () {
-      var step = Math.max(260, Math.round(scroller.clientWidth * 0.58));
+      var step = Math.max(260, Math.round(scroller.clientWidth * 0.62));
       scroller.scrollBy({ left: -step, behavior: reducedMotion() ? 'instant' : 'smooth' });
     });
 
     rightBtn.addEventListener('click', function () {
-      var step = Math.max(260, Math.round(scroller.clientWidth * 0.58));
+      var step = Math.max(260, Math.round(scroller.clientWidth * 0.62));
       scroller.scrollBy({ left: step, behavior: reducedMotion() ? 'instant' : 'smooth' });
     });
 
-    scroller.addEventListener('scroll', syncArrows, { passive: true });
+    scroller.addEventListener('scroll', function () {
+      syncArrows();
+      if (onScrollCb && !rafPending) {
+        rafPending = true;
+        requestAnimationFrame(function () {
+          rafPending = false;
+          onScrollCb();
+        });
+      }
+    }, { passive: true });
     window.addEventListener('resize', syncArrows);
 
     return { syncArrows: syncArrows };
@@ -201,6 +209,72 @@
 
   var foldersBrowse = null;
   var cardsBrowse = null;
+
+  /* ==================== STAGE JUMP PILLS ==================== */
+  function setActiveStagePill(stageName) {
+    if (state.activeStage === stageName) return;
+    state.activeStage = stageName;
+    var pills = $('stagePills').querySelectorAll('.stage-pill');
+    for (var i = 0; i < pills.length; i++) {
+      var match = pills[i].getAttribute('data-stage') === stageName;
+      pills[i].classList.toggle('is-active', match);
+      if (match) {
+        pills[i].setAttribute('aria-current', 'true');
+      } else {
+        pills[i].removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function syncActiveStageFromScroll() {
+    if (Date.now() < state.stageLockUntil) return;
+    var f = folderMap[state.activeFolderId];
+    if (!f) return;
+    var row = $('cardsRow');
+    var cards = row.querySelectorAll('.row-card');
+    if (!cards.length) return;
+
+    var maxScroll = row.scrollWidth - row.clientWidth;
+    if (maxScroll > 8 && row.scrollLeft >= maxScroll - 24) {
+      setActiveStagePill(f.cards[f.cards.length - 1].stage);
+      return;
+    }
+
+    var anchor = row.scrollLeft + Math.min(240, row.clientWidth * 0.28);
+    var bestIdx = 0;
+    var bestDist = Infinity;
+    for (var i = 0; i < cards.length; i++) {
+      var mid = cards[i].offsetLeft + cards[i].offsetWidth * 0.5;
+      var dist = Math.abs(mid - anchor);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+    if (f.cards[bestIdx]) {
+      setActiveStagePill(f.cards[bestIdx].stage);
+    }
+  }
+
+  function renderStagePills(f) {
+    var firstByStage = {};
+    for (var i = 0; i < f.cards.length; i++) {
+      var st = f.cards[i].stage;
+      if (firstByStage[st] === undefined) firstByStage[st] = i;
+    }
+    var html = '';
+    for (var s = 0; s < f.stages.length; s++) {
+      var name = f.stages[s];
+      var idx = firstByStage[name] || 0;
+      html += '<button type="button" class="stage-pill' + (s === 0 ? ' is-active' : '') + '"'
+        + ' data-stage="' + escHtml(name) + '"'
+        + ' data-first-idx="' + idx + '"'
+        + (s === 0 ? ' aria-current="true"' : '')
+        + '>' + escHtml(name) + '</button>';
+    }
+    $('stagePills').innerHTML = html;
+    state.activeStage = f.stages[0] || null;
+  }
 
   /* ==================== STAGE 1: RENDER 7 FOLDERS ROW ==================== */
   function renderFoldersRow() {
@@ -230,7 +304,23 @@
     if (foldersBrowse) requestAnimationFrame(foldersBrowse.syncArrows);
   }
 
-  /* ==================== STAGE 2: OPEN FOLDER & FLY OUT 8 CARDS ==================== */
+  /* ==================== STAGE 2: OPEN FOLDER & FLY OUT CARDS ==================== */
+  function renderRowCardBody(c, idx) {
+    var cov = c.cover;
+    if (cov.kind === 'summary') {
+      return '<span class="rc-summary">'
+        + '<span class="rc-sum-box">'
+        +   '<span class="rc-kicker">' + escHtml(cov.kicker) + '</span>'
+        +   '<span class="rc-sum-head">' + fmtInline(cov.headline) + '</span>'
+        +   (cov.formula ? '<span class="rc-sum-formula">' + escHtml(cov.formula) + '</span>' : '')
+        + '</span>'
+        + '</span>';
+    }
+    return '<span class="rc-thumb">'
+      + '<img src="' + escHtml(cov.img) + '" alt="" loading="' + (idx < 6 ? 'eager' : 'lazy') + '" />'
+      + '</span>';
+  }
+
   function openFolder(folderId, originBtn) {
     if (state.isAnimating) return;
     var f = folderMap[folderId];
@@ -241,14 +331,16 @@
 
     function revealCards() {
       state.activeFolderId = folderId;
+      $('cardsScreen').classList.toggle('is-caution', !!f.caution);
       $('openFolderBadge').innerHTML = (LOGOS[f.logo] || LOGOS.guide) + '<span>' + escHtml(f.label) + '</span>';
+      renderStagePills(f);
 
       var row = $('cardsRow');
       var cHtml = '';
       for (var i = 0; i < f.cards.length; i++) {
         var c = f.cards[i];
         var done = !!state.flipped[c.id];
-        cHtml += '<button type="button" class="row-card' + (c.caution ? ' is-caution' : '') + (done ? ' is-flipped-done' : '') + '" data-card-idx="' + i + '" aria-label="Card ' + c.num + ' of ' + f.cards.length + ': ' + escHtml(c.title) + '">'
+        cHtml += '<button type="button" class="row-card' + (c.caution ? ' is-caution' : '') + (done ? ' is-flipped-done' : '') + '" data-card-idx="' + i + '" data-stage="' + escHtml(c.stage) + '" aria-label="Card ' + c.num + ' of ' + f.cards.length + ': ' + escHtml(c.title) + '">'
           + '<span class="rc-head">'
           +   '<span class="rc-meta">'
           +     '<span class="rc-num" aria-hidden="true">' + (done ? '✓' : c.num) + '</span>'
@@ -256,9 +348,7 @@
           +   '</span>'
           +   '<span class="rc-title">' + escHtml(c.title) + '</span>'
           + '</span>'
-          + '<span class="rc-thumb">'
-          +   '<img src="' + escHtml(c.img) + '" alt="" loading="' + (i < 5 ? 'eager' : 'lazy') + '" />'
-          + '</span>'
+          + renderRowCardBody(c, i)
           + '</button>';
       }
       row.innerHTML = cHtml;
@@ -270,26 +360,28 @@
 
       if (cardsBrowse) cardsBrowse.syncArrows();
 
+      // Smooth FLIP fly-out for visible/leading cards (avoids long tail delay on 18-20 card decks)
       var cards = row.querySelectorAll('.row-card');
       if (!noMotion && originRect && typeof Element.prototype.animate === 'function') {
         var ox = originRect.left + originRect.width / 2;
         var oy = originRect.top + originRect.height / 2;
-        for (var k = 0; k < cards.length; k++) {
+        var animCount = Math.min(cards.length, 9);
+        for (var k = 0; k < animCount; k++) {
           var el = cards[k];
           var r = el.getBoundingClientRect();
           var cx = r.left + r.width / 2;
           var cy = r.top + r.height / 2;
           var dx = ox - cx;
           var dy = oy - cy;
-          var tilt = (k - 3.5) * -2.2;
+          var tilt = (k - 3.5) * -1.8;
           el.animate(
             [
               { transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(0.24) rotate(' + tilt.toFixed(1) + 'deg)', opacity: 0.1 },
               { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 }
             ],
             {
-              duration: 460,
-              delay: k * 38,
+              duration: 400,
+              delay: k * 26,
               easing: 'cubic-bezier(0.20, 0.92, 0.24, 1)',
               fill: 'backwards'
             }
@@ -311,7 +403,7 @@
       setTimeout(function () {
         originBtn.classList.remove('is-opening');
         revealCards();
-      }, 170);
+      }, 160);
     } else {
       revealCards();
     }
@@ -321,6 +413,7 @@
     if (state.isAnimating) return;
     var prevId = state.activeFolderId;
     state.activeFolderId = null;
+    state.activeStage = null;
 
     $('cardsScreen').hidden = true;
     $('foldersScreen').hidden = false;
@@ -337,6 +430,16 @@
   }
 
   /* ==================== STAGE 3: ENLARGED FULL-SCREEN CLICK-TO-FLIP CARD ==================== */
+  function frontKindLabel(c) {
+    return c.cover.kind === 'summary' ? 'summary cover' : 'paper excerpt';
+  }
+
+  function backTagsLabel(c) {
+    var tags = [];
+    for (var i = 0; i < c.back.length; i++) tags.push(c.back[i].tag);
+    return tags.join(' and ');
+  }
+
   function populateFocusCard(f, idx) {
     var c = f.cards[idx];
     var stage = $('bigCardStage');
@@ -347,21 +450,78 @@
     $('frontTitle').textContent = c.title;
     $('frontPage').textContent = c.pageFull;
 
-    var img = $('bigCardImg');
-    img.src = c.img;
-    img.alt = f.label + ' ' + c.pageLabel + ': ' + c.title;
+    var imgArea = $('bigImgArea');
+    var sumArea = $('bigSummaryArea');
+    var cov = c.cover;
+
+    if (cov.kind === 'summary') {
+      imgArea.hidden = true;
+      sumArea.hidden = false;
+      $('sumKicker').textContent = cov.kicker;
+      $('sumHeadline').innerHTML = fmtInline(cov.headline);
+
+      var formEl = $('sumFormula');
+      if (cov.formula) {
+        formEl.textContent = cov.formula;
+        formEl.hidden = false;
+      } else {
+        formEl.textContent = '';
+        formEl.hidden = true;
+      }
+
+      var ptsEl = $('sumPoints');
+      if (cov.points && cov.points.length) {
+        var pHtml = '';
+        for (var p = 0; p < cov.points.length; p++) {
+          pHtml += '<span class="sum-point"><span class="sum-dot" aria-hidden="true"></span><span>' + fmtInline(cov.points[p]) + '</span></span>';
+        }
+        ptsEl.innerHTML = pHtml;
+        ptsEl.hidden = false;
+      } else {
+        ptsEl.innerHTML = '';
+        ptsEl.hidden = true;
+      }
+    } else {
+      sumArea.hidden = true;
+      imgArea.hidden = false;
+      var img = $('bigCardImg');
+      img.src = cov.img;
+      img.alt = f.label + ' ' + c.pageLabel + ': ' + c.title;
+
+      var capEl = $('bigImgCaption');
+      if (cov.caption) {
+        capEl.textContent = cov.caption;
+        capEl.hidden = false;
+        imgArea.classList.add('has-caption');
+      } else {
+        capEl.textContent = '';
+        capEl.hidden = true;
+        imgArea.classList.remove('has-caption');
+      }
+    }
 
     $('backNum').textContent = numTxt;
     $('backTitle').textContent = c.title;
     $('backPage').textContent = c.pageFull;
-    $('backWhy').innerHTML = fmtInline(c.why);
-    $('backHow').innerHTML = fmtInline(c.how);
-    $('backPro').innerHTML = fmtInline(c.pro);
-    $('backCon').innerHTML = fmtInline(c.con);
+
+    var backGrid = $('bigBackGrid');
+    backGrid.setAttribute('data-count', String(c.back.length));
+    var bHtml = '';
+    for (var b = 0; b < c.back.length; b++) {
+      var blk = c.back[b];
+      bHtml += '<span class="insight-box" data-tone="' + escHtml(blk.tone) + '">'
+        + '<span class="insight-tag">' + escHtml(blk.tag) + '</span>'
+        + '<span class="insight-copy">' + fmtInline(blk.text) + '</span>'
+        + '</span>';
+    }
+    backGrid.innerHTML = bHtml;
 
     state.isFlipped = false;
     $('bigCardInner').classList.remove('is-flipped');
-    $('bigCardBtn').setAttribute('aria-label', 'Card ' + c.num + ' of ' + f.cards.length + ', ' + c.title + '. Showing paper excerpt. Click to flip to analysis.');
+    $('bigCardBtn').setAttribute(
+      'aria-label',
+      'Card ' + c.num + ' of ' + f.cards.length + ', ' + c.title + '. Showing ' + frontKindLabel(c) + '. Click to flip to ' + backTagsLabel(c) + '.'
+    );
 
     var prevBtn = $('btnFocusPrev');
     var nextBtn = $('btnFocusNext');
@@ -374,10 +534,10 @@
     if (prevFocused && prevBtn.disabled && !nextBtn.disabled) nextBtn.focus();
     if (nextFocused && nextBtn.disabled && !prevBtn.disabled) prevBtn.focus();
 
-    // Quietly preload next card crop
-    if (idx + 1 < f.cards.length) {
+    // Quietly preload next card crop if it is an image card
+    if (idx + 1 < f.cards.length && f.cards[idx + 1].cover.kind === 'image') {
       var pre = new Image();
-      pre.src = f.cards[idx + 1].img;
+      pre.src = f.cards[idx + 1].cover.img;
     }
   }
 
@@ -407,7 +567,7 @@
           { transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')', opacity: 0.65 },
           { transform: 'translate(0,0) scale(1,1)', opacity: 1 }
         ],
-        { duration: 330, easing: 'cubic-bezier(0.20, 0.92, 0.24, 1)' }
+        { duration: 320, easing: 'cubic-bezier(0.20, 0.92, 0.24, 1)' }
       );
     }
 
@@ -418,12 +578,16 @@
     var dlg = $('focusDialog');
     if (!dlg.open || state.isAnimating) return;
 
+    var f = folderMap[state.activeFolderId];
     var row = $('cardsRow');
     var thumbEl = row.querySelector('[data-card-idx="' + state.activeCardIdx + '"]');
     if (thumbEl) {
       var tLeft = thumbEl.offsetLeft - (row.clientWidth - thumbEl.clientWidth) / 2;
       row.scrollTo({ left: Math.max(0, tLeft), behavior: 'instant' });
       if (cardsBrowse) cardsBrowse.syncArrows();
+      if (f && f.cards[state.activeCardIdx]) {
+        setActiveStagePill(f.cards[state.activeCardIdx].stage);
+      }
     }
 
     var finish = function () {
@@ -473,7 +637,11 @@
     $('bigCardInner').classList.toggle('is-flipped', state.isFlipped);
 
     if (state.isFlipped) {
-      $('bigCardBtn').setAttribute('aria-label', 'Card ' + c.num + ' of ' + f.cards.length + ', ' + c.title + '. Showing Why, How, Pro, and Con. Click to flip back to excerpt.');
+      var tagsStr = backTagsLabel(c);
+      $('bigCardBtn').setAttribute(
+        'aria-label',
+        'Card ' + c.num + ' of ' + f.cards.length + ', ' + c.title + '. Showing ' + tagsStr + '. Click to flip back to ' + frontKindLabel(c) + '.'
+      );
       if (!state.flipped[c.id]) {
         state.flipped[c.id] = true;
         saveProgress();
@@ -484,10 +652,13 @@
           if (numEl) numEl.textContent = '✓';
         }
       }
-      announce('Flipped to Why, How, Pro, and Con.');
+      announce('Flipped to ' + tagsStr + '.');
     } else {
-      $('bigCardBtn').setAttribute('aria-label', 'Card ' + c.num + ' of ' + f.cards.length + ', ' + c.title + '. Showing paper excerpt. Click to flip to analysis.');
-      announce('Flipped to paper excerpt.');
+      $('bigCardBtn').setAttribute(
+        'aria-label',
+        'Card ' + c.num + ' of ' + f.cards.length + ', ' + c.title + '. Showing ' + frontKindLabel(c) + '. Click to flip to ' + backTagsLabel(c) + '.'
+      );
+      announce('Flipped to ' + frontKindLabel(c) + '.');
     }
   }
 
@@ -508,7 +679,7 @@
           { transform: 'translateX(' + fromX + 'px)', opacity: 0.45 },
           { transform: 'translateX(0)', opacity: 1 }
         ],
-        { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        { duration: 210, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
       );
     }
     announce('Card ' + (next + 1) + ' of ' + f.cards.length + ': ' + f.cards[next].title);
@@ -517,7 +688,7 @@
   /* ==================== WIRE EVENTS ==================== */
   function wireEvents() {
     foldersBrowse = enableHorizontalBrowse($('foldersRow'), $('btnFoldersLeft'), $('btnFoldersRight'));
-    cardsBrowse = enableHorizontalBrowse($('cardsRow'), $('btnCardsLeft'), $('btnCardsRight'));
+    cardsBrowse = enableHorizontalBrowse($('cardsRow'), $('btnCardsLeft'), $('btnCardsRight'), syncActiveStageFromScroll);
 
     $('foldersRow').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-folder-id]');
@@ -526,6 +697,22 @@
     });
 
     $('btnBackFolders').addEventListener('click', closeFolderToRow);
+
+    $('stagePills').addEventListener('click', function (e) {
+      var pill = e.target.closest('.stage-pill');
+      if (!pill) return;
+      var stageName = pill.getAttribute('data-stage');
+      var idx = parseInt(pill.getAttribute('data-first-idx'), 10);
+      var row = $('cardsRow');
+      var target = row.querySelector('[data-card-idx="' + idx + '"]');
+      if (target) {
+        var dest = Math.max(0, target.offsetLeft - 56);
+        state.stageLockUntil = Date.now() + 900;
+        setActiveStagePill(stageName);
+        row.scrollTo({ left: dest, behavior: reducedMotion() ? 'instant' : 'smooth' });
+        announce('Jumped to ' + stageName + ' section, card ' + (idx + 1) + '.');
+      }
+    });
 
     $('cardsRow').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-card-idx]');

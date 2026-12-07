@@ -35,14 +35,15 @@
       </button>
     </section>
 
-    <!-- STAGE 2: OPEN FOLDER -> 8 ORDERED FLASHCARDS IN A HORIZONTAL ROW -->
+    <!-- STAGE 2: OPEN FOLDER -> HORIZONTAL ROW OF BITE-SIZED FLASHCARDS + STAGE JUMP PILLS -->
     <section class="screen cards-screen" id="cardsScreen" aria-label="Flashcards row" hidden>
-      <div class="row-topbar">
+      <div class="row-topbar" id="rowTopbar">
         <button type="button" class="back-pill" id="btnBackFolders">
           <span aria-hidden="true">←</span>
           <span>Folders</span>
         </button>
         <div class="open-folder-pill" id="openFolderBadge"></div>
+        <nav class="stage-pills" id="stagePills" aria-label="Paper sections"></nav>
       </div>
 
       <button type="button" class="edge-arrow edge-left" id="btnCardsLeft" aria-label="Scroll flashcards left" hidden>
@@ -51,7 +52,7 @@
         </svg>
       </button>
 
-      <div class="h-row cards-row" id="cardsRow" tabindex="0" role="region" aria-label="Eight ordered flashcards"></div>
+      <div class="h-row cards-row" id="cardsRow" tabindex="0" role="region" aria-label="Ordered flashcards"></div>
 
       <button type="button" class="edge-arrow edge-right" id="btnCardsRight" aria-label="Scroll flashcards right" hidden>
         <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
@@ -73,43 +74,37 @@
       <div class="big-card-stage" id="bigCardStage">
         <button type="button" class="big-card" id="bigCardBtn" aria-label="Flip flashcard">
           <span class="big-card-inner" id="bigCardInner">
-            <!-- FRONT FACE: PURE PAPER EXCERPT -->
+            <!-- FRONT FACE: TIGHT VISUAL/EXCERPT CROP OR CLEAN SUMMARY COVER -->
             <span class="big-face big-face-front" id="bigFaceFront">
               <span class="big-face-head">
-                <span class="big-num mono" id="frontNum">1 / 8</span>
+                <span class="big-num mono" id="frontNum">1 / 18</span>
                 <span class="big-title" id="frontTitle"></span>
                 <span class="big-page mono" id="frontPage"></span>
               </span>
-              <span class="big-img-area">
+
+              <span class="big-img-area" id="bigImgArea">
                 <img id="bigCardImg" src="" alt="" />
+                <span class="big-img-caption" id="bigImgCaption" hidden></span>
+              </span>
+
+              <span class="big-summary-area" id="bigSummaryArea" hidden>
+                <span class="sum-card">
+                  <span class="sum-kicker" id="sumKicker"></span>
+                  <span class="sum-headline" id="sumHeadline"></span>
+                  <span class="sum-formula mono" id="sumFormula" hidden></span>
+                  <span class="sum-points" id="sumPoints" hidden></span>
+                </span>
               </span>
             </span>
 
-            <!-- BACK FACE: PURE 2x2 WHY / HOW / PRO / CON -->
+            <!-- BACK FACE: 1 OR 2 TAILORED BITE-SIZED INSIGHT BLOCKS -->
             <span class="big-face big-face-back" id="bigFaceBack">
               <span class="big-face-head">
-                <span class="big-num mono" id="backNum">1 / 8</span>
+                <span class="big-num mono" id="backNum">1 / 18</span>
                 <span class="big-title" id="backTitle"></span>
                 <span class="big-page mono" id="backPage"></span>
               </span>
-              <span class="big-whpc-grid">
-                <span class="whpc-box whpc-why">
-                  <span class="whpc-tag">WHY</span>
-                  <span class="whpc-copy" id="backWhy"></span>
-                </span>
-                <span class="whpc-box whpc-how">
-                  <span class="whpc-tag">HOW</span>
-                  <span class="whpc-copy" id="backHow"></span>
-                </span>
-                <span class="whpc-box whpc-pro">
-                  <span class="whpc-tag">PRO</span>
-                  <span class="whpc-copy" id="backPro"></span>
-                </span>
-                <span class="whpc-box whpc-con">
-                  <span class="whpc-tag">CON</span>
-                  <span class="whpc-copy" id="backCon"></span>
-                </span>
-              </span>
+              <span class="big-back-grid" id="bigBackGrid" data-count="1"></span>
             </span>
           </span>
         </button>
